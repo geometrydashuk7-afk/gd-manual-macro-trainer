@@ -1,39 +1,12 @@
+
 {
-	"geode": "5.11.2",
-	"gd": {
-		"win": "2.2081"
-	},
-	"id": "jaheim.input-buffer",
-	"name": "Input Buffer",
-	"version": "v2.0.0",
-	"developer": "Jaheim",
-	"description": "Practice training wheels: a hidden ghost predicts your click and moves early clicks (and wave releases) to the first tick that survives.",
-	"settings": {
-		"prediction-horizon": {
-			"type": "int",
-			"name": "Prediction distance (ticks)",
-			"description": "How far ahead the ghost checks for a death after your input. 240 ticks = 1 second. Longer catches deaths further away but can flag deaths you'd have fixed with a later click.",
-			"default": 60,
-			"min": 10,
-			"max": 240
-		},
-		"practice-only": {
-			"type": "bool",
-			"name": "Practice mode only",
-			"description": "Only buffer inputs while in practice mode, so normal-mode runs stay legit.",
-			"default": false
-		},
-		"show-label": {
-			"type": "bool",
-			"name": "Show in-game label",
-			"description": "Show the current stage and live tick counter in the top-left corner while playing.",
-			"default": true
-		},
-		"debug-log": {
-			"type": "bool",
-			"name": "Debug log",
-			"description": "Print prediction details to the console: inputs with no safe timing, and how closely the ghost's prediction matched what really happened.",
-			"default": true
-		}
-	}
+    "geode": "5.11.2",
+    "gd": {
+        "win": "2.2081"
+    },
+    "id": "jaheim.practice-analyzer",
+    "name": "GD Practice Analyzer",
+    "version": "v1.0.0",
+    "developer": "Jaheim",
+    "description": "Records gameplay inputs and displays timing statistics with F8."
 }
