@@ -1,3 +1,4 @@
+```yaml
 name: Build Geode Mod
 
 on:
@@ -19,7 +20,7 @@ jobs:
         id: build
         uses: geode-sdk/build-geode-mod@dce36b35e1c3d9d8af92347760b12eba3caf4004
         with:
-          sdk: "5.11.2"
+          sdk: "6.2.0"
           target: Win64
 
       - name: Upload Windows build
@@ -28,3 +29,4 @@ jobs:
           name: gd-practice-analyzer-windows
           path: ${{ steps.build.outputs.build-output }}/*.geode
           if-no-files-found: error
+```
