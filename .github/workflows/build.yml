@@ -1,1 +1,30 @@
+name: Build Geode Mod
 
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build mod
+        id: build
+        uses: geode-sdk/build-geode-mod@dce36b35e1c3d9d8af92347760b12eba3caf4004
+        with:
+          sdk: "5.11.2"
+          target: Win64
+
+      - name: Upload Windows build
+        uses: actions/upload-artifact@v7
+        with:
+          name: gd-practice-analyzer-windows
+          path: ${{ steps.build.outputs.build-output }}/*.geode
+          if-no-files-found: error
